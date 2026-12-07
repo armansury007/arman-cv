@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরমান মানসুরী — একাডেমিক ও পেশাগত প্রোফাইল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-dark: #093326;
+      --accent: #d99b26;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2f0;
+      --text: #16201c;
+      --muted: #52635c;
+      --border: #dce3df;
+      --shadow: 0 8px 24px rgba(15, 76, 58, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --primary: #145c46;
+      --primary-dark: #0a2e23;
+      --accent: #e5a93c;
+      --bg: #111614;
+      --surface: #19211e;
+      --surface-alt: #212b27;
+      --text: #edf2ef;
+      --muted: #a3b3ac;
+      --border: #2b3833;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="night"] {
+      --primary: #0d3b2e;
+      --primary-dark: #051c15;
+      --accent: #c98e20;
+      --bg: #070908;
+      --surface: #0e1210;
+      --surface-alt: #151b18;
+      --text: #dfe6e2;
+      --muted: #86968f;
+      --border: #1e2622;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(155deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 36px 20px 44px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .avatar-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .hero-location {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111614;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Stats Grid */
+    .stats-wrap {
+      margin-top: -22px;
+      padding: 0 16px;
+    }
+
+    .stats-grid {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Content Sections */
+    main {
+      padding: 36px 16px 56px;
+    }
+
+    .section {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .section {
+        padding: 28px 28px;
+      }
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .section p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Timeline / Cards */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-period {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .item-org {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .item-detail {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .item-detail ul {
+      padding-right: 18px;
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .item-detail li {
+      margin-bottom: 4px;
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .info-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .book-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .book-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Theme Switcher -->
+  <header class="topbar">
+    <nav class="nav-links" aria-label="প্রধান মেনু">
+      <a href="#about">পরিচিতি</a>
+      <a href="#experience">অভিজ্ঞতা</a>
+      <a href="#education">শিক্ষা</a>
+      <a href="#translations">অনুবাদ</a>
+      <a href="#teaching">পাঠদান</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+    <div class="theme-switcher" role="group" aria-label="থিম পরিবর্তন">
+      <button class="theme-btn active" data-set-theme="light" type="button">Light</button>
+      <button class="theme-btn" data-set-theme="dark" type="button">Dark</button>
+      <button class="theme-btn" data-set-theme="night" type="button">Night</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="avatar-box">আ.মা</div>
+      <h1>আরমান মানসুরী</h1>
+      <p class="hero-subtitle">শিক্ষক, পরীক্ষা নিয়ন্ত্রক ও ইফতা-গবেষক (দাওরায়ে হাদিস ও ফিকহ-ইফতা)</p>
+      <p class="hero-location">হাটহাজারী, চট্টগ্রাম • স্থায়ী ঠিকানা: নাঙ্গলকোট, কুমিল্লা, বাংলাদেশ</p>
+
+      <div class="badges">
+        <span class="badge">দাওরায়ে হাদিস (মুমতাজ)</span>
+        <span class="badge">ফিকহ ও ইফতা (মুমতাজ)</span>
+        <span class="badge">উলূমুল হাদিস (মুমতাজ)</span>
+        <span class="badge">৫টি ভাষা</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-accent">যোগাযোগ করুন</a>
+        <a href="#experience" class="btn btn-outline">কর্ম অভিজ্ঞতা দেখুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlight Stats -->
+  <div class="stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">৩+</div>
+        <div class="stat-label">বছরের শিক্ষকতা অভিজ্ঞতা</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">২০০+</div>
+        <div class="stat-label">লিখিত ফতোয়া</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৫০০+</div>
+        <div class="stat-label">ফতোয়া প্রতিসিদ্ধ ও স্বাক্ষরিত</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">৫</div>
+        <div class="stat-label">ভাষাগত দক্ষতা</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- About Me -->
+    <section id="about" class="section">
+      <h2 class="section-title">পরিচিতি (About Me)</h2>
+      <p class="section-sub">একাডেমিক ও গবেষণা প্রোফাইল</p>
+      <p>
+        আমি আরমান মানসুরী। ঐতিহ্যবাহী কওমি শিক্ষার ধারাবাহিকতায় মেশকাত, দাওরায়ে হাদিস, উচ্চতর হাদিস গবেষণা (উলূমুল হাদিস) এবং উচ্চতর ইসলামি আইন গবেষণা (ফিকহ ও ইফতা) প্রতিটি স্তরে মুমতাজ (A+) ফলাফল অর্জন করেছি।
+      </p>
+      <p>
+        শিক্ষকতা, ফতোয়া পর্যালোচনা, শরয়ী মাসআলা সমাধান, পরীক্ষা নিয়ন্ত্রণ এবং অনুবাদ ও সম্পাদনায় আমি সক্রিয়। আরবী, উর্দু, হিন্দি, ইংরেজি ও বাংলা ভাষার পাশাপাশি Microsoft Office, শামেলা (Shamela) এবং আধুনিক AI টুলস ব্যবহার করে পাঠদান ও গবেষণাকে আরও কার্যকর করার চেষ্টা করি।
+      </p>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience" class="section">
+      <h2 class="section-title">কর্ম অভিজ্ঞতা</h2>
+      <p class="section-sub">শিক্ষকতা, প্রশাসন ও ইফতা বিষয়ক দায়িত্বসমূহ</p>
+      <div class="item-list">
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">শরয়ী সমস্যা সমাধান (রিমোট জব)</div>
+            <span class="item-period">সেপ্টেম্বর ২০২৬ — চলমান</span>
+          </div>
+          <div class="item-org">আস-সুন্নাহ ফাউন্ডেশন, আফতাবনগর, ঢাকা</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">শিক্ষক ও পরীক্ষা নিয়ন্ত্রক</div>
+            <span class="item-period">মে ২০২৫ — চলমান</span>
+          </div>
+          <div class="item-org">দীদারুল উলূম মাদরাসা, কাচারী রোড, হাটহাজারী, চট্টগ্রাম</div>
+          <div class="item-detail">
+            দায়িত্বে থাকা কিতাব ও বিষয়: হেদায়াতুন্নাহব, নাহবেমীর, যাদুত তালেবীন, নূরুল ঈযাহ, বেহেশতী যেওর (সম্পূর্ণ), তালীমুল ইসলাম (সম্পূর্ণ), বাংলা ও অংক (পঞ্চম শ্রেণী), ইংরেজি ও অংক (চতুর্থ শ্রেণী)।
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">সহকারী শিক্ষক ও সহকারী মুফতী</div>
+            <span class="item-period">এপ্রিল ২০২৪ — ফেব্রুয়ারি ২০২৫</span>
+          </div>
+          <div class="item-org">জামিয়া ইসলামিয়া দারুল উলুম আল মিকাত মাদরাসা, জালকুড়ি, সিদ্ধিরগঞ্জ, নারায়ণগঞ্জ</div>
+          <div class="item-detail">
+            <ul>
+              <li><strong>প্রধান দায়িত্বশীল:</strong> কুতুবখানা, হেদায়াতুন্নাহু জামাত এবং সাময়িকভাবে কাফিয়া জামাত।</li>
+              <li><strong>সহকারী দায়িত্বশীল:</strong> ইফতা বিভাগ।</li>
+              <li><strong>দারস প্রদত্ত কিতাব:</strong> সিলসিলায়ে উর্দু, রাহে নাজাত, এসো আরবী শিখি, ইলমুস সীগাহ আরবী (সাময়ীক), জামালুল কোরআন (সাময়ীক), উসূলুশ শাশী, মিশকাতুল আসার, তারজামাতুল কোরআন (শরহে বেকায়া জামাত), ত্বহাবী ১ম খন্ড (তাকমীল), শরহু উকূদি রসমিল মুফতী ও ইসলাহুত তামারীন ওয়াল ফাতাওয়া।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">টিউশন ও ফতোয়া পর্যালোচনা</div>
+            <span class="item-period">৩+ বছর অভিজ্ঞতা</span>
+          </div>
+          <div class="item-detail">
+            টিউশন অভিজ্ঞতা ৩টি; ২০০-এর বেশি লিখিত ফতোয়া এবং ৫০০-এর বেশি ফতোয়া প্রতিসিদ্ধ ও স্বাক্ষর করার অভিজ্ঞতা।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <h2 class="section-title">শিক্ষাগত যোগ্যতা</h2>
+      <p class="section-sub">একাডেমিক ও তাখাসসুস স্তরসমূহ</p>
+      <div class="item-list">
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">উচ্চতর ইসলামি আইন গবেষণা / ফিকহ ও ইফতা</div>
+            <span class="item-period">২০২৩–২০২৪ • মুমতাজ (A+)</span>
+          </div>
+          <div class="item-org">শাইখ যাকারিয়া ইসলামিক রিসার্চ সেন্টার, ঢাকা</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">উচ্চতর হাদিস গবেষণা / উলূমুল হাদিস</div>
+            <span class="item-period">২০২২ • মুমতাজ (A+)</span>
+          </div>
+          <div class="item-org">মারকাযুস সুন্নাহ ওয়াদ দাওয়াহ, উত্তরা, ঢাকা</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">দাওরায়ে হাদিস / মাস্টার্স</div>
+            <span class="item-period">২০২১ • মুমতাজ (A+)</span>
+          </div>
+          <div class="item-org">আল-হাইয়াতুল উলিয়া লিল-জামিয়াতিল কওমিয়া বাংলাদেশ</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">মেশকাত / স্নাতক</div>
+            <span class="item-period">২০২০ • মুমতাজ (A+)</span>
+          </div>
+          <div class="item-org">শাইখ যাকারিয়া ইসলামিক রিসার্চ সেন্টার, ঢাকা</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">কাফিয়া থেকে হেদায়া</div>
+            <span class="item-period">২০১৬–২০১৯</span>
+          </div>
+          <div class="item-org">শর্শদি দারুল উলুম ইসলামিয়া মাদরাসা, ফেনী</div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">নূরানী থেকে হেদায়াতুন্নাহু জামাত</div>
+            <span class="item-period">২০০৭–২০১৫</span>
+          </div>
+          <div class="item-org">ঝাটিয়াপাড়া হুসাইনিয়া এমদাদুল উলুম মাদরাসা, নাঙ্গলকোট, কুমিল্লা</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Translations -->
+    <section id="translations" class="section">
+      <h2 class="section-title">অনুবাদকর্ম (প্রকাশিতব্য)</h2>
+      <p class="section-sub">অনুবাদ ও সম্পাদনায় চলমান কাজসমূহ</p>
+      <div class="item-list">
+        <div class="item-card">
+          <div class="item-title">বাগদাদের বণিক</div>
+        </div>
+        <div class="item-card">
+          <div class="item-title">বাড়াবাড়ি-ছাড়াছাড়ির মাঝে আল-ওয়ালা ওয়াল-বারা' — কুরআন ও সুন্নাহ কী বলে?</div>
+        </div>
+        <div class="item-card">
+          <div class="item-title">প্রচলিত আইন, দাওয়াহ ও শিক্ষায় আমরা কি ভুল করছি?</div>
+        </div>
+        <div class="item-card">
+          <div class="item-title">রমজানে হযরত যাকারিয়া কান্ধলবি রাহি. (সম্পাদনা)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaching Catalog & Skills -->
+    <section id="teaching" class="section">
+      <h2 class="section-title">পাঠদান তালিকা ও অন্যান্য দক্ষতা</h2>
+      <p class="section-sub">কিতাব ও শ্রেণিভিত্তিক পাঠদান (২০২৫–২০২৭) এবং দক্ষতা</p>
+
+      <p><strong>ভাষাগত দক্ষতা:</strong></p>
+      <div class="chip-group" style="margin-bottom: 16px;">
+        <span class="chip">আরবী</span>
+        <span class="chip">উর্দু</span>
+        <span class="chip">হিন্দি</span>
+        <span class="chip">ইংরেজি</span>
+        <span class="chip">বাংলা</span>
+      </div>
+
+      <p><strong>কম্পিউটার ও অন্যান্য দক্ষতা:</strong></p>
+      <div class="chip-group" style="margin-bottom: 20px;">
+        <span class="chip">Microsoft Office</span>
+        <span class="chip">Web Browsing</span>
+        <span class="chip">Shamela (শামেলা)</span>
+        <span class="chip">AI</span>
+        <span class="chip">রচনা</span>
+        <span class="chip">অনুবাদ</span>
+        <span class="chip">সাইক্লিং</span>
+      </div>
+
+      <p><strong>যেসকল কিতাব ও বিষয় পড়িয়েছি:</strong></p>
+      <div class="book-grid">
+        <div class="book-item">১. হেদায়াতুন্নাহব (২ বছর)</div>
+        <div class="book-item">২. নাহবেমীর (১ বছর)</div>
+        <div class="book-item">৩. যাদুত তালেবীন (২ বছর)</div>
+        <div class="book-item">৪. নূরুল ঈযাহ (২ বছর)</div>
+        <div class="book-item">৫. বেহেশতী যেওর (১, ২, ৩) (২ বছর)</div>
+        <div class="book-item">৬. তালীমুল ইসলাম (১, ২, ৩) (২ বছর)</div>
+        <div class="book-item">৭. ইংরেজি, ষষ্ঠ শ্রেণী, ইবতেদায়ি (১ বছর)</div>
+        <div class="book-item">৮. অংক, ষষ্ঠ শ্রেণী, ইবতেদায়ি (১ বছর)</div>
+        <div class="book-item">৯. অংক, পঞ্চম শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১০. বাংলা, পঞ্চম শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১১. ইংরেজি, পঞ্চম শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১২. সাধারণ জ্ঞান, পঞ্চম শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১৩. বাংলা, চতুর্থ শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১৪. ইংরেজি, চতুর্থ শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১৫. অংক, চতুর্থ শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১৬. সাধারণ জ্ঞান, চতুর্থ শ্রেণী, বেফাক (১ বছর)</div>
+        <div class="book-item">১৭. বাংলা, তৃতীয় শ্রেণী, নূরানী (১ বছর)</div>
+        <div class="book-item">১৮. ইংরেজি, তৃতীয় শ্রেণী, নূরানী (১ বছর)</div>
+        <div class="book-item">১৯. অংক, তৃতীয় শ্রেণী, নূরানী (১ বছর)</div>
+        <div class="book-item">২০. বাংলা, দ্বিতীয় শ্রেণী, নূরানী (১ বছর)</div>
+        <div class="book-item">২১. এসো আরবী শিখি—১ (১ বছর)</div>
+        <div class="book-item">২২. এসো আরবী শিখি—২ (১ বছর)</div>
+        <div class="book-item">২৩. এসো কুরআন শিখি—১ (১ বছর)</div>
+        <div class="book-item">২৪. বাংলা, ষষ্ঠ শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">২৫. ইংরেজি, ষষ্ঠ শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">২৬. অংক, সপ্তম শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">২৭. ইংরেজি, সপ্তম শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">২৮. ইংরেজি, অষ্টম শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">২৯. অংক, অষ্টম শ্রেণি, বেফাক (১ বছর)</div>
+        <div class="book-item">৩০. আত তামরিনুল কিতাবি (১ বছর)</div>
+        <div class="book-item">৩১. বেহেশতি গাওহার (১ বছর)</div>
+      </div>
+    </section>
+
+    <!-- Personal & Contact Info -->
+    <section id="contact" class="section">
+      <h2 class="section-title">ব্যক্তিগত তথ্য ও যোগাযোগ</h2>
+      <p class="section-sub">সরাসরি যোগাযোগের মাধ্যম ও অন্যান্য বিবরণ</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="info-label">পুরো নাম</span>
+          <span class="info-val">আরমান মানসুরী</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">মোবাইল নম্বর</span>
+          <span class="info-val"><a href="tel:01857836827" style="color:inherit;text-decoration:none;">01857836827</a></span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">ই-মেইল</span>
+          <span class="info-val">armanmanchury@gmail.com<br>adah8385@gmail.com</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">জন্মতারিখ ও রক্তের গ্রুপ</span>
+          <span class="info-val">১২-০১-২০০১ খৃ. • রক্তের গ্রুপ: O+</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">বৈবাহিক অবস্থা</span>
+          <span class="info-val">অবিবাহিত</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">বর্তমান ঠিকানা</span>
+          <span class="info-val">হাটহাজারী, চট্টগ্রাম</span>
+        </div>
+        <div class="info-box" style="grid-column: 1 / -1;">
+          <span class="info-label">স্থায়ী ঠিকানা</span>
+          <span class="info-val">পশ্চিম বাম পাড়া, বেল্টা, নাঙ্গলকোট, কুমিল্লা</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © আরমান মানসুরী — একাডেমিক ও পেশাগত প্রোফাইল
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.theme-btn');
+    const htmlEl = document.documentElement;
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === theme);
+      });
+      try {
+        localStorage.setItem('profile_theme', theme);
+      } catch (e) {}
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+    });
+
+    try {
+      const saved = localStorage.getItem('profile_theme');
+      if (saved && ['light', 'dark', 'night'].includes(saved)) {
+        setTheme(saved);
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
